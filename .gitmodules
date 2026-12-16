@@ -1,0 +1,3 @@
+[submodule "SpringBootOnK8S_PS"]
+	path = SpringBootOnK8S_PS
+	url = https://github.com/SushantOps/SpringBootOnK8S_PS.git
