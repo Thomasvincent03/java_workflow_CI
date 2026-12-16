@@ -27,7 +27,13 @@ jobs:
 
       - name: compilation step
         working-directory: SpringBootOnK8S_PS
-        run: mvn clean install
+        run: |
+          for i in 1 2 3; do
+            mvn -B -ntp clean install && exit 0
+            echo "Maven download failed. Retrying in $((i * 60)) seconds..."
+            sleep $((i * 60))
+          done
+          exit 1
 
       - name: File verification
         run: ls -lrt SpringBootOnK8S_PS/target/*
