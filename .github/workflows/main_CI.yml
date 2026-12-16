@@ -22,8 +22,8 @@ jobs:
 
       - name: check java version
         run: |
-          java --version
-          mvn --version
+          java -version
+          mvn -version
 
       - name: compilation step
         working-directory: SpringBootOnK8S_PS
