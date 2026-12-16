@@ -1,0 +1,14 @@
+name: Main-CI
+
+on:
+  push:
+
+jobs:
+  runs_on: ubuntu:latest
+  steps:
+    step:
+      - name: checkout
+        shell: |
+          gt clone https://github.com/SushantOps/SpringBootOnK8S_PS.git
+
+
