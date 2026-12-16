@@ -4,11 +4,30 @@ on:
   push:
 
 jobs:
-  runs_on: ubuntu:latest
-  steps:
-    step:
-      - name: checkout
-        shell: |
-          gt clone https://github.com/SushantOps/SpringBootOnK8S_PS.git
+  Submodule_CI:
+    name: build
+    runs_on: ubuntu:latest
+    
+    steps:
+      - name: git checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
+      - name: Install java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java version: '8'
 
+      - name: check java version
+        run: |
+          java --version
+          mvn --version
+
+      - name: compilation step
+        working-directory: SpringBootOnK8S_PS
+        run: mvn clean install
+
+      - name: File verification
+        run: ls -lrt SpringBootOnK8S_PS/target/*
